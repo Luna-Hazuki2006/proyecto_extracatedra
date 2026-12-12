@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Puente Colgante</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    <script src="{{ url_for('static', path='index.js') }}" defer></script>
+</head>
+<body>
+    <h1>Simulador de Puente Colgante</h1>
+    <div class="contenedor">
+        <div class="panel">
+            <h2 style="margin-top:0;">Parámetros</h2>
+
+            <div class="control">
+                <label>Distancia entre torres (L): <span id="lbl-L">120 m</span></label>
+                <input type="range" id="distancia_torres" min="40" max="400" step="10" value="120">
+            </div>
+
+            <div class="control">
+                <label>Altura de torres (H): <span id="lbl-H">160 m</span></label>
+                <input type="range" id="altura_torres" min="20" max="300" step="5" value="160">
+            </div>
+
+            <div class="control">
+                <label>Punto a evaluar (x₀): <span id="lbl-x0">20 m</span></label>
+                <input type="range" id="punto_x" min="-60" max="60" step="1" value="20">
+            </div>
+
+            <div class="control">
+                <label>Tirantes verticales: <span id="lbl-tirantes">12</span></label>
+                <input type="range" id="num_tirantes" min="0" max="30" step="2" value="12">
+            </div>
+
+            <button id="simular">Actualizar Simulación</button>
+        </div>
+        <div class="panel">
+            <img id="grafico-puente" src="{{ datos.imagen }}" alt="Gráfico del puente colgante">
+
+            <div class="resultados">
+                <div class="tarjeta">
+                    <span>Parámetro p</span>
+                    <strong id="res-p">{{ datos.valor_p }} m</strong>
+                </div>
+                <div class="tarjeta">
+                    <span>Altura en x₀ (y₀)</span>
+                    <strong id="res-y0">{{ datos.y0 }} m</strong>
+                </div>
+                <div class="tarjeta">
+                    <span>Longitud cable (derecho / total)</span>
+                    <strong id="res-long">{{ datos.longitud_derecha }} m / {{ datos.longitud_total }} m</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
