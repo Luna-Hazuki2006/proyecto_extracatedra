@@ -61,7 +61,7 @@ def calcular_y_graficar(params: ParametrosPuente):
     ax.plot(x_vals, y_vals, color='#dc2626', linewidth=2.5, label='Cable parabólico')
 
     ax.scatter([0], [0], color='#0f172a', zorder=5, label='Vértice (0, 0)')
-    ax.scatter([x0], [y0_val], color='#2563eb', s=70, zorder=6, label=f'Punto P({x0:.1f}, {y0_val:.2f})')
+    ax.scatter([x0], [y0_val], color='#2563eb', s=70, zorder=6, label=f'Punto P({round(x0, 4)}, {round(y0_val, 4)})')
     ax.plot([x0, x0], [0, y0_val], color='#2563eb', linestyle=':', linewidth=1.8)
 
     ax.set_title('Modelado Parabólico del Puente Colgante', fontsize=12, fontweight='bold')
@@ -93,7 +93,7 @@ def calcular_y_graficar(params: ParametrosPuente):
 @app.get('/', response_class=HTMLResponse)
 async def home(request: Request):
     datos_iniciales = calcular_y_graficar(ParametrosPuente())
-    return templates.TemplateResponse(request,'index.html', { 'datos': datos_iniciales })
+    return templates.TemplateResponse(request, 'index.html', { 'datos': datos_iniciales })
 
 
 @app.post('/api/simular')
