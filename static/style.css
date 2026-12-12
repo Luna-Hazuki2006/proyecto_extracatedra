@@ -90,3 +90,9 @@ img#grafico-puente {
     border-radius: 6px;
     border: 1px solid gainsboro;
 }
+
+@media (max-width: 768px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+}
