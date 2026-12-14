@@ -34,10 +34,10 @@ def calcular_y_graficar(params: ParametrosPuente):
     x = sp.Symbol('x', real=True)
     cuatro_p = sp.Rational(mitad_L**2) / sp.Rational(H) if mitad_L.is_integer() and H.is_integer() else (mitad_L**2) / H
     p_val = cuatro_p / 4
-    y_expr = (x**2) / cuatro_p
+    y_expr = (x ** 2) / cuatro_p
     dy_dx = sp.diff(y_expr, x)
     y0_val = float(y_expr.subs(x, x0))
-    integrando = sp.sqrt(1 + dy_dx**2)
+    integrando = sp.sqrt(1 + dy_dx ** 2)
     longitud_derecha = float(sp.Integral(integrando, (x, 0, mitad_L)).evalf())
     longitud_total = longitud_derecha * 2
 
